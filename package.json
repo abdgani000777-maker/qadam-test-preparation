@@ -1,0 +1,12 @@
+{
+  "name": "qadam-test-preparation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Университет студенттеріне арналған тестке дайындық платформасы",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  }
+}

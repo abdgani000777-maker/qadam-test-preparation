@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <title>Qadam — тестке дайындық</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="#" aria-label="Qadam">
+        <span class="brand-mark">q</span><span class="brand-name">qadam<span class="brand-dot">.</span></span>
+      </a>
+      <div class="eyebrow"><span class="eyebrow-line"></span>ОҚУҒА АРНАЛҒАН КЕҢІСТІК</div>
+      <h1 id="auth-title">Қош келдіңіз!</h1>
+      <p class="auth-subtitle" id="auth-subtitle">Жалғастыру үшін аккаунтыңызға кіріңіз.</p>
+      <form id="auth-form">
+        <label class="auth-field registration-field" id="name-field" hidden>
+          <span>Аты-жөні</span><input id="auth-name" name="name" autocomplete="name" minlength="2" maxlength="80" placeholder="Атыңызды енгізіңіз">
+        </label>
+        <label class="auth-field">
+          <span>Email</span><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+        </label>
+        <label class="auth-field">
+          <span>Құпиясөз</span><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="Кемінде 10 таңба">
+        </label>
+        <label class="auth-field registration-field" id="role-field" hidden>
+          <span>Рөл</span>
+          <select id="auth-role" name="role"><option value="student">Студент</option><option value="teacher">Мұғалім</option></select>
+        </label>
+        <label class="auth-field registration-field" id="invite-field" hidden>
+          <span>Мұғалім шақыру коды</span><input id="auth-invite" name="inviteCode" autocomplete="off" placeholder="Шақыру кодын енгізіңіз">
+        </label>
+        <p class="auth-error" id="auth-error" role="alert" hidden></p>
+        <button class="primary-button auth-submit" id="auth-submit" type="submit">Кіру <span>→</span></button>
+      </form>
+      <div class="auth-switch-row"><span id="auth-switch-copy">Аккаунтыңыз жоқ па?</span><button class="text-button" id="auth-switch-button" type="button">Тіркелу</button></div>
+      <p class="auth-security-note">Мұғалім аккаунты шақыру коды арқылы ашылады.</p>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Qadam басты бет">
+        <span class="brand-mark">q</span>
+        <span class="brand-name">qadam<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="side-label">ПӘНДЕР</div>
+      <nav class="subject-nav" id="subject-nav" aria-label="Пәндер">
+        <button class="subject-button active" data-section="all" type="button">
+          <span class="nav-icon">⌂</span><span>Барлық пән</span><span class="nav-count" id="all-count">0</span>
+        </button>
+        <button class="subject-button" data-section="algorithms" type="button">
+          <span class="nav-icon">&lt;/&gt;</span><span>Алгоритмдер</span><span class="nav-count" id="algorithms-count">0</span>
+        </button>
+        <button class="subject-button" data-section="databases" type="button">
+          <span class="nav-icon">▤</span><span>Деректер қоры</span><span class="nav-count" id="databases-count">0</span>
+        </button>
+        <div id="custom-section-nav"></div>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="side-label">ЖЫЛДАМ ӨТУ</div>
+      <button class="side-link" id="history-link" type="button"><span class="side-link-icon">◷</span>Нәтижелер тарихы</button>
+      <button class="side-link teacher-only" id="bank-link" type="button"><span class="side-link-icon">▣</span>Сұрақтар жинағы</button>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <p>Кішкентай қадамдар<br>үлкен нәтижеге жеткізеді.</p>
+        <span>Бүгін де алға қадам жаса!</span>
+      </div>
+      <div class="profile">
+        <div class="avatar">S</div>
+        <div><strong id="profile-name">Пайдаланушы</strong><span id="profile-role">Жеке кабинет</span></div>
+        <span class="profile-more">···</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Дайындық</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Басты бет</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <span class="role-badge" id="role-badge"></span>
+          <button class="icon-button" id="theme-button" type="button" aria-label="Тақырыпты ауыстыру" title="Тақырыпты ауыстыру">☼</button>
+          <button class="secondary-button logout-button" id="logout-button" type="button">Шығу</button>
+        </div>
+      </header>
+
+      <section class="view active" id="home-view">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span id="welcome-eyebrow">СӘЛЕМ!</span></div>
+            <h1>Білімге бір қадам<br><span>жақындай түс.</span></h1>
+            <p class="welcome-copy">Өз қарқыныңмен дайындал. Бүгінгі еңбегің — ертеңгі жетістігің.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="art-center"><span>✦</span></div>
+            <div class="art-chip chip-one">&lt;/&gt;</div><div class="art-chip chip-two">SELECT</div>
+            <div class="art-chip chip-three">0101</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue-icon">▣</div><div class="stat-label">СҰРАҚТАР БАЗАСЫ</div>
+            <div class="stat-value" id="stat-questions">0 <span>сұрақ</span></div>
+            <div class="stat-foot" id="stat-questions-foot">Сұрақтарды қосу үшін басқару бөліміне өтіңіз</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon violet-icon">◷</div><div class="stat-label">ӨТКЕН ТЕСТТЕР</div>
+            <div class="stat-value" id="stat-tests">0 <span>тест</span></div>
+            <div class="stat-foot">Жинақталған нәтижелер тарихы</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green-icon">↗</div><div class="stat-label">ОРТАША НӘТИЖЕ</div>
+            <div class="stat-value" id="stat-average">—<span></span></div>
+            <div class="stat-foot">Дұрыс жауаптардың орташа пайызы</div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>БАҒЫТТАР</div><h2>Қай пәннен бастаймыз?</h2></div>
+          <button class="text-button" id="all-subjects-button" type="button">Барлық пәндер <span>→</span></button>
+        </div>
+
+        <div class="subject-cards" id="subject-cards">
+          <article class="subject-card algorithms-card">
+            <div class="subject-card-top"><div class="subject-card-icon">&lt;/&gt;</div><span class="subject-tag">I БӨЛІМ</span></div>
+            <h3>Алгоритмдер</h3>
+            <p>Бағдарламалау негіздері мен алгоритмдік ойлау дағдыларын тексер.</p>
+            <div class="topic-preview">C++ · Функциялар · Рекурсия · Графтар</div>
+            <div class="subject-card-bottom"><span><span id="algorithm-card-count">0 сұрақ</span><small id="algorithm-card-stat">Нәтиже: —</small></span><button class="round-arrow" type="button" data-start-section="algorithms" aria-label="Алгоритмдер тестін бастау">→</button></div>
+          </article>
+          <article class="subject-card database-card">
+            <div class="subject-card-top"><div class="subject-card-icon">▤</div><span class="subject-tag">II БӨЛІМ</span></div>
+            <h3>Деректер қоры</h3>
+            <p>SQL, реляциялық алгебра және деректер моделін қайтала.</p>
+            <div class="topic-preview">SQL · JOIN · Кілттер · Нормализация</div>
+            <div class="subject-card-bottom"><span><span id="database-card-count">0 сұрақ</span><small id="database-card-stat">Нәтиже: —</small></span><button class="round-arrow" type="button" data-start-section="databases" aria-label="Деректер қоры тестін бастау">→</button></div>
+          </article>
+          <div class="custom-section-cards" id="custom-section-cards"></div>
+        </div>
+
+        <div class="mode-picker">
+          <div class="mode-picker-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>ТЕСТ РЕЖИМІ</div><h2>Өзіңе ыңғайлы тәсілді таңда</h2></div></div>
+          <div class="mode-options">
+            <button type="button" class="mode-option active" data-mode="exam"><span class="mode-option-icon">◷</span><span><strong>Емтихан режимі</strong><small>Жауаптар соңында ашылады</small></span><i>✓</i></button>
+            <button type="button" class="mode-option" data-mode="retry"><span class="mode-option-icon">↻</span><span><strong>Қате сұрақтарды қайталау</strong><small>Тек қате жауап берілгендер</small></span><i>✓</i></button>
+          </div>
+        </div>
+        <section class="quick-start">
+          <div class="quick-start-copy"><span class="quick-icon">✦</span><div><strong>Дайындықты бастауға дайынсың ба?</strong><span>Таңдалған режимде тестті баста.</span></div></div>
+          <button class="primary-button" id="quick-start-button" type="button">Тестті бастау <span>→</span></button>
+        </section>
+      </section>
+
+      <section class="view" id="quiz-view">
+        <div class="quiz-header">
+          <button class="back-link" id="back-home-button" type="button">← Басты бет</button>
+          <div class="quiz-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span><span id="quiz-section-label">ТЕСТ</span></div><h1 id="quiz-title">Тестке дайындық</h1></div><div class="timer-pill"><span>◷</span><span id="quiz-timer">00:00</span></div></div>
+          <div class="quiz-progress-meta"><span id="question-progress-label">Сұрақ 1 / 1</span><span id="answered-progress-label">0 жауап берілді</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+
+        <div class="quiz-layout">
+          <article class="question-panel">
+            <div class="question-meta"><span class="question-number" id="question-number">01</span><span class="topic-pill" id="question-topic">Тақырып</span><span class="question-type" id="question-type">БІР ЖАУАПТЫ</span></div>
+            <h2 class="question-text" id="question-text"></h2>
+            <p class="selection-hint" id="selection-hint"></p>
+            <div class="answer-list" id="answer-list"></div>
+            <div class="feedback-box" id="feedback-box" aria-live="polite"></div>
+            <div class="question-actions"><button class="secondary-button" id="previous-button" type="button">← Алдыңғы</button><button class="primary-button" id="next-button" type="button">Келесі сұрақ <span>→</span></button></div>
+          </article>
+          <aside class="quiz-side-panel">
+            <div class="side-panel-heading"><span>СҰРАҚТАР</span><span id="palette-count">0</span></div>
+            <div class="question-palette" id="question-palette"></div>
+            <div class="palette-legend"><span><i class="legend-dot answered-dot"></i>Жауап берілді</span><span><i class="legend-dot current-dot"></i>Қазір</span></div>
+            <div class="quiz-side-divider"></div>
+            <div class="mode-summary"><span class="mode-summary-icon">◈</span><div><strong id="mode-summary-title">Оқу режимі</strong><span id="mode-summary-copy">Жауаптан кейін түсіндірме</span></div></div>
+            <button class="finish-button" id="finish-button" type="button">Тестті аяқтау <span>→</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="results-view">
+        <div class="results-heading"><div class="eyebrow"><span class="eyebrow-line"></span>ТЕСТ АЯҚТАЛДЫ</div><h1 id="result-title">Жарайсың!</h1><p id="result-subtitle">Нәтижең төменде көрсетілген.</p></div>
+        <div class="result-score-card"><div class="score-ring" id="score-ring"><div><strong id="result-percent">0%</strong><span>НӘТИЖЕ</span></div></div><div class="score-description"><span class="result-subject-tag" id="result-subject-tag">ТЕСТ</span><h2 id="result-mode-title">Оқу режимі</h2><p id="result-detail">Тест нәтижесі</p><div class="result-time">◷ <span id="result-time">00:00</span> уақыт жұмсалды</div></div></div>
+        <div class="result-stats-grid"><article class="result-stat correct-result"><span class="result-stat-icon">✓</span><div><span>Дұрыс жауап</span><strong id="result-correct">0</strong></div></article><article class="result-stat wrong-result"><span class="result-stat-icon">×</span><div><span>Қате жауап</span><strong id="result-wrong">0</strong></div></article><article class="result-stat ungraded-result"><span class="result-stat-icon">—</span><div><span>Бағаланбаған</span><strong id="result-ungraded">0</strong></div></article></div>
+        <div class="result-actions"><button class="secondary-button" id="review-wrong-button" type="button">Қате сұрақтарды қайталау <span id="wrong-count-button"></span></button><button class="primary-button" id="restart-button" type="button">Қайта бастау <span>↻</span></button></div>
+        <div class="wrong-review" id="wrong-review"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>ҚАЙТАЛАУ</div><h2>Қате жауаптар</h2></div></div><div id="wrong-review-list"></div></div>
+      </section>
+
+      <section class="view teacher-only" id="bank-view">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span>ЖЕКЕ ҚОРЫҢ</div><h1>Сұрақтар жинағы</h1><p>Өз сұрақтарыңды қос. Жауап кілті белгіленбесе, дұрыс жауап болжанбайды.</p></div>
+        <div class="bank-toolbar"><div><strong id="bank-total">0 сұрақ</strong><span id="bank-filter-label">Барлық бөлім</span></div><div class="bank-tools"><button class="secondary-button small-button teacher-only" id="add-section-bank-button" type="button">＋ Бөлім қосу</button><button class="secondary-button small-button teacher-only" id="import-button" type="button">JSON импорттау</button><button class="secondary-button small-button teacher-only" id="export-button" type="button">Экспорттау</button><button class="primary-button small-button teacher-only" id="add-question-button" type="button">＋ Сұрақ қосу</button><input id="import-file-input" type="file" accept=".json,application/json" hidden></div></div>
+        <div class="bank-list" id="bank-list"></div>
+      </section>
+
+      <section class="view" id="history-view">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span>ЖЕКЕ ПРОГРЕСС</div><h1>Нәтижелер тарихы</h1><p>Барлық тест нәтижесі осы құрылғыда сақталады.</p></div>
+        <div class="history-stats" id="history-stats"></div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+      <footer class="footer"><span>© 2025 Qadam</span><span>Оқуға арналған кеңістік <i>✦</i></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="question-modal" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>СҰРАҚТАР БАЗАСЫ</div><h2 id="modal-title">Жаңа сұрақ қосу</h2></div><button class="icon-button modal-close" id="close-modal-button" type="button" aria-label="Жабу">×</button></div>
+      <form id="question-form">
+        <label class="form-label" for="question-input">Сұрақ мәтіні</label><textarea id="question-input" rows="3" placeholder="Сұрақты осында енгіз..." required></textarea>
+        <div class="form-row"><div><div class="form-label-row"><label class="form-label" for="section-input">Бөлім</label><button class="text-button" id="add-section-button" type="button">＋ Бөлім қосу</button></div><select id="section-input"></select></div><div><label class="form-label" for="topic-input">Тақырып</label><select id="topic-input"></select></div></div>
+        <div class="options-heading"><span class="form-label">Жауап нұсқалары</span><span>Дұрыс жауапты белгілеу міндетті емес</span></div>
+        <div class="option-inputs">
+          <label class="option-input-row"><span>A</span><input name="option-a" placeholder="A нұсқасы" required><input type="radio" name="correct-answer" value="0" aria-label="A дұрыс жауап"></label>
+          <label class="option-input-row"><span>B</span><input name="option-b" placeholder="B нұсқасы" required><input type="radio" name="correct-answer" value="1" aria-label="B дұрыс жауап"></label>
+          <label class="option-input-row"><span>C</span><input name="option-c" placeholder="C нұсқасы" required><input type="radio" name="correct-answer" value="2" aria-label="C дұрыс жауап"></label>
+          <label class="option-input-row"><span>D</span><input name="option-d" placeholder="D нұсқасы" required><input type="radio" name="correct-answer" value="3" aria-label="D дұрыс жауап"></label>
+        </div>
+        <div class="form-note">○ белгісін таңдасаң, жауап кілті сақталады. Белгілемесең, сұрақ бағаланбайды.</div>
+        <div class="modal-actions"><button class="secondary-button" id="cancel-modal-button" type="button">Болдырмау</button><button class="primary-button" type="submit">Сұрақты сақтау <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="section-modal" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="section-modal-title">
+      <div class="modal-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>БӨЛІМДЕР</div><h2 id="section-modal-title">Жаңа бөлім қосу</h2></div><button class="icon-button modal-close" id="close-section-modal-button" type="button" aria-label="Жабу">×</button></div>
+      <form id="section-form">
+        <label class="form-label" for="section-name-input">Бөлім атауы</label>
+        <input id="section-name-input" maxlength="80" placeholder="Мысалы: Математика" required>
+        <label class="form-label section-topics-label" for="section-topics-input">Тақырыптар</label>
+        <textarea id="section-topics-input" rows="5" placeholder="Әр тақырыпты жаңа жолдан енгізіңіз" required></textarea>
+        <div class="form-note">1–30 тақырып енгізіңіз. Кейін әр сұраққа бір тақырып таңдайсыз.</div>
+        <p class="auth-error" id="section-error" role="alert" hidden></p>
+        <div class="modal-actions"><button class="secondary-button" id="cancel-section-modal-button" type="button">Болдырмау</button><button class="primary-button" type="submit">Бөлімді сақтау <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
