@@ -12,6 +12,7 @@ const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
 const DATABASE_PATH = process.env.QADAM_DB_PATH || path.join(DATA_DIR, "qadam.sqlite");
 const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || (process.env.RENDER === "true" ? "0.0.0.0" : "127.0.0.1");
 const SESSION_DAYS = 7;
 const COOKIE_NAME = "qadam_session";
 const scrypt = promisify(crypto.scrypt);
@@ -757,8 +758,8 @@ const server = http.createServer(async (request, response) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Qadam is running at http://127.0.0.1:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Qadam is running on ${HOST}:${PORT}`);
   if (!process.env.TEACHER_INVITE_CODE) console.warn("Set TEACHER_INVITE_CODE in .env to enable teacher registration.");
 });
 
